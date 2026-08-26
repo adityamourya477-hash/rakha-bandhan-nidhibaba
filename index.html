@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happy Raksha Bandhan, Sis! ❤️ | A Special Memory Website</title>
+
+  <!-- Google Fonts for Emotional & Elegant Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       1. LOADING SCREEN (Appears for ~2 seconds on first load)
+       ============================================================ -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="loader-rakhi">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring delay"></div>
+        <div class="loader-icon">✨</div>
+      </div>
+      <h2 class="loader-text">Creating a little memory... ❤️</h2>
+      <div class="loader-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BACKGROUND CANVAS (Floating Petals, Hearts, Golden Sparks)
+       ============================================================ -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Background decorative glowing orbs -->
+  <div class="ambient-glow orb-1"></div>
+  <div class="ambient-glow orb-2"></div>
+  <div class="ambient-glow orb-3"></div>
+
+  <!-- ============================================================
+       FLOATING MUSIC PLAYER
+       ============================================================ -->
+  <div class="music-controller" id="music-controller">
+    <button id="music-btn" class="music-btn" aria-label="Toggle background music" title="Play gentle background music">
+      <span class="music-icon" id="music-icon">🎵</span>
+      <div class="equalizer" id="equalizer">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+        <span class="bar bar-4"></span>
+      </div>
+    </button>
+    <span class="music-tooltip">Click for Music 🎶</span>
+    <!-- Audio Element pointing to music/raksha-bandhan.mp3 -->
+    <audio id="bg-audio" loop preload="auto">
+      <source src="music/raksha-bandhan.mp3" type="audio/mpeg" />
+      <source src="music/raksha-bandhan.mp3" type="audio/mp3" />
+      <source src="music/raksha-bandhan.mpeg" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- ============================================================
+       FLOATING QUICK NAVIGATION
+       ============================================================ -->
+  <nav class="floating-nav" id="floating-nav" aria-label="Quick Navigation">
+    <a href="#home" class="nav-item active" data-tooltip="Home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </a>
+    <a href="#wish" class="nav-item" data-tooltip="Wish">
+      <span class="nav-icon">💌</span>
+      <span class="nav-label">Wish</span>
+    </a>
+    <a href="#memories" class="nav-item" data-tooltip="Memories">
+      <span class="nav-icon">📸</span>
+      <span class="nav-label">Memories</span>
+    </a>
+    <a href="#journey" class="nav-item" data-tooltip="Journey">
+      <span class="nav-icon">🌸</span>
+      <span class="nav-label">Journey</span>
+    </a>
+    <a href="#surprise" class="nav-item" data-tooltip="Surprise">
+      <span class="nav-icon">🎁</span>
+      <span class="nav-label">Surprise</span>
+    </a>
+  </nav>
+
+  <!-- MAIN WRAPPER -->
+  <main class="page-container">
+
+    <!-- ============================================================
+         SECTION 1: HERO / OPENING SCREEN
+         ============================================================ -->
+    <section id="home" class="hero-section full-viewport">
+      <div class="hero-content glass-card hero-glass">
+        
+        <div class="hero-badge">
+          <span class="sparkle">✨</span>
+          <span>A Token of Love & Bond</span>
+          <span class="sparkle">✨</span>
+        </div>
+
+        <h1 class="hero-title">Happy Raksha Bandhan, Sis! <span class="heart-pulse-inline">❤️</span></h1>
+        <p class="hero-subtitle">A little surprise made especially for you...</p>
+
+        <!-- Animated Centerpiece Rakhi -->
+        <div class="rakhi-container">
+          <!-- Floating energy aura behind Rakhi -->
+          <div class="rakhi-aura"></div>
+          <div class="rakhi-ring"></div>
+
+          <!-- Decorative Kalawa / Silk Threads Left & Right -->
+          <div class="rakhi-thread thread-left"></div>
+          <div class="rakhi-thread thread-right"></div>
+
+          <!-- SVG Crafted Sacred Rakhi with Petals, Kundan Beads & Om Center -->
+          <div class="rakhi-core">
+            <svg class="rakhi-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF9D2" />
+                  <stop offset="50%" stop-color="#FFD700" />
+                  <stop offset="100%" stop-color="#D4AF37" />
+                </radialGradient>
+                <radialGradient id="rubyGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF6584" />
+                  <stop offset="60%" stop-color="#E8004C" />
+                  <stop offset="100%" stop-color="#800020" />
+                </radialGradient>
+                <radialGradient id="silkGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFA8E8" />
+                  <stop offset="100%" stop-color="#9C27B0" />
+                </radialGradient>
+                <filter id="glowEffect" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+
+              <!-- Outer Floral Petals Rotating -->
+              <g class="rakhi-petals">
+                <!-- 12 Petals around the center -->
+                <circle cx="100" cy="30" r="16" fill="url(#rubyGlow)" filter="url(#glowEffect)" />
+                <circle cx="135" cy="40" r="15" fill="url(#silkGlow)" />
+                <circle cx="160" cy="65" r="16" fill="url(#rubyGlow)" />
+                <circle cx="170" cy="100" r="15" fill="url(#silkGlow)" />
+                <circle cx="160" cy="135" r="16" fill="url(#rubyGlow)" />
+                <circle cx="135" cy="160" r="15" fill="url(#silkGlow)" />
+                <circle cx="100" cy="170" r="16" fill="url(#rubyGlow)" />
+                <circle cx="65" cy="160" r="15" fill="url(#silkGlow)" />
+                <circle cx="40" cy="135" r="16" fill="url(#rubyGlow)" />
+                <circle cx="30" cy="100" r="15" fill="url(#silkGlow)" />
+                <circle cx="40" cy="65" r="16" fill="url(#rubyGlow)" />
+                <circle cx="65" cy="40" r="15" fill="url(#silkGlow)" />
+              </g>
+
+              <!-- Golden Kundan Beads Ring -->
+              <g class="rakhi-beads">
+                <circle cx="100" cy="55" r="5" fill="url(#goldGlow)" />
+                <circle cx="132" cy="68" r="5" fill="url(#goldGlow)" />
+                <circle cx="145" cy="100" r="5" fill="url(#goldGlow)" />
+                <circle cx="132" cy="132" r="5" fill="url(#goldGlow)" />
+                <circle cx="100" cy="145" r="5" fill="url(#goldGlow)" />
+                <circle cx="68" cy="132" r="5" fill="url(#goldGlow)" />
+                <circle cx="55" cy="100" r="5" fill="url(#goldGlow)" />
+                <circle cx="68" cy="68" r="5" fill="url(#goldGlow)" />
+              </g>
+
+              <!-- Inner Gold Border Disk -->
+              <circle cx="100" cy="100" r="42" fill="url(#goldGlow)" stroke="#FFF275" stroke-width="2" />
+              
+              <!-- Center Ruby Crystal -->
+              <circle cx="100" cy="100" r="32" fill="url(#rubyGlow)" />
+
+              <!-- Sacred Floral / Star Mandala in Center -->
+              <path d="M100 74 L107 93 L126 100 L107 107 L100 126 L93 107 L74 100 L93 93 Z" fill="url(#goldGlow)" />
+              <circle cx="100" cy="100" r="7" fill="#FFFFFF" />
+            </svg>
+          </div>
+
+          <!-- Little Sparkle Ornaments -->
+          <span class="rakhi-sparkle sp-1">✨</span>
+          <span class="rakhi-sparkle sp-2">💖</span>
+          <span class="rakhi-sparkle sp-3">✨</span>
+          <span class="rakhi-sparkle sp-4">🌸</span>
+        </div>
+
+        <!-- Call to Action Button -->
+        <button id="open-surprise-btn" class="cta-btn primary-btn">
+          <span>Open Your Surprise 🎁</span>
+          <div class="btn-glow"></div>
+        </button>
+
+      </div>
+      
+      <!-- Scroll Indicator -->
+      <a href="#wish" class="scroll-arrow" aria-label="Scroll to wish">
+        <span class="arrow-dot"></span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: SPECIAL WISH (Typing Animation on Glass Card)
+         ============================================================ -->
+    <section id="wish" class="section-container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">A Heartfelt Note</span>
+        <h2 class="section-title">For My Amazing Sister 💖</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="wish-card-wrapper reveal-on-scroll">
+        <div class="glass-card wish-card">
+          <div class="card-corner corner-tl">🌸</div>
+          <div class="card-corner corner-tr">🌸</div>
+          <div class="card-corner corner-bl">🌸</div>
+          <div class="card-corner corner-br">🌸</div>
+
+          <div class="quote-mark">“</div>
+
+          <!-- Typing Message Target -->
+          <div class="typing-container">
+            <p id="typed-wish-text" class="wish-text"></p>
+            <span class="typing-cursor" id="typing-cursor">|</span>
+          </div>
+
+          <div class="card-footer">
+            <div class="sender-tag">
+              <span class="forever-text">With infinite love, always</span>
+              <span class="sender-name">Your Brother 🌸❤️</span>
+            </div>
+            <button id="replay-typing-btn" class="action-chip" title="Read again">
+              <span>Replay Note ✍️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: MEMORY GALLERY (6 Photos + Lightbox)
+         ============================================================ -->
+    <section id="memories" class="section-container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">Golden Snapshots</span>
+        <h2 class="section-title">Our Beautiful Memories 📸</h2>
+        <p class="section-desc">Every picture holds a thousand laughs, secrets, and sweet moments.</p>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="gallery-grid">
+        
+        <!-- Photo Card 1 -->
+        <div class="photo-card reveal-on-scroll" data-index="0">
+          <div class="photo-frame">
+            <img src="images/photo1.png" alt="Childhood Laughs" class="gallery-img" loading="lazy" />
+            <div class="photo-overlay">
+              <span class="zoom-icon">🔍 View Fullscreen</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <h3>Childhood Laughs 🌸</h3>
+            <p>Playing together, sharing candies & secret jokes!</p>
+          </div>
+          <div class="card-pin">📌</div>
+        </div>
+
+        <!-- Photo Card 2 -->
+        <div class="photo-card reveal-on-scroll" data-index="1">
+          <div class="photo-frame">
+            <img src="images/photo2.jpeg" alt="Festive Celebrations" class="gallery-img" loading="lazy" />
+            <div class="photo-overlay">
+              <span class="zoom-icon">🔍 View Fullscreen</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <h3>Festive Moments ✨</h3>
+            <p>Festivals are never complete without your drama!</p>
+          </div>
+          <div class="card-pin">📌</div>
+        </div>
+
+        <!-- Photo Card 3 -->
+        <div class="photo-card reveal-on-scroll" data-index="2">
+          <div class="photo-frame">
+            <img src="images/photo3.jpeg" alt="Partner in Crime" class="gallery-img" loading="lazy" />
+            <div class="photo-overlay">
+              <span class="zoom-icon">🔍 View Fullscreen</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <h3>Partner in Crime 🤫</h3>
+            <p>From breaking vases to blaming each other!</p>
+          </div>
+          <div class="card-pin">📌</div>
+        </div>
+
+        <!-- Photo Card 4 -->
+        <div class="photo-card reveal-on-scroll" data-index="3">
+          <div class="photo-frame">
+            <img src="images/photo4.jpeg" alt="Unconditional Support" class="gallery-img" loading="lazy" />
+            <div class="photo-overlay">
+              <span class="zoom-icon">🔍 View Fullscreen</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <h3>Unconditional Support 💖</h3>
+            <p>Always standing up for each other no matter what.</p>
+          </div>
+          <div class="card-pin">📌</div>
+        </div>
+
+        <!-- Photo Card 5 -->
+        <div class="photo-card reveal-on-scroll" data-index="4">
+          <div class="photo-frame">
+            <img src="images/photo5.jpeg" alt="Goofy Selfies" class="gallery-img" loading="lazy" />
+            <div class="photo-overlay">
+              <span class="zoom-icon">🔍 View Fullscreen</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <h3>Silly Selfies 📸</h3>
+            <p>A million goofy pictures and inside jokes.</p>
+          </div>
+          <div class="card-pin">📌</div>
+        </div>
+
+        <!-- Photo Card 6 -->
+        <div class="photo-card reveal-on-scroll" data-index="5">
+          <div class="photo-frame">
+            <img src="images/photo6.jpeg" alt="Forever Bond" class="gallery-img" loading="lazy" />
+            <div class="photo-overlay">
+              <span class="zoom-icon">🔍 View Fullscreen</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <h3>Forever Bond 🌟</h3>
+            <p>Distance changes nothing - sis is forever number one!</p>
+          </div>
+          <div class="card-pin">📌</div>
+        </div>
+
+      </div>
+
+      <!-- Gallery footer message -->
+      <div class="photo-custom-hint reveal-on-scroll">
+        <p>✨ <em>"A collection of laughter, love, and memories that time can never fade."</em> ✨</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LIGHTBOX MODAL (For Fullscreen Photo View)
+         ============================================================ -->
+    <div id="lightbox-modal" class="lightbox-modal" aria-hidden="true" role="dialog">
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+      <div class="lightbox-content">
+        <button id="lightbox-close" class="lightbox-btn close-btn" aria-label="Close Lightbox">✕</button>
+        
+        <div class="lightbox-image-wrap">
+          <img id="lightbox-img" src="" alt="Enlarged Memory" />
+        </div>
+
+        <div class="lightbox-info">
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-desc"></p>
+          <span id="lightbox-counter" class="lightbox-counter">1 / 6</span>
+        </div>
+
+        <button id="lightbox-prev" class="lightbox-btn nav-btn prev-btn" aria-label="Previous Photo">❮</button>
+        <button id="lightbox-next" class="lightbox-btn nav-btn next-btn" aria-label="Next Photo">❯</button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION 4: MEMORY TIMELINE
+         ============================================================ -->
+    <section id="journey" class="section-container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">Milestones of Love</span>
+        <h2 class="section-title">Our Journey Together 🌸</h2>
+        <p class="section-desc">A walk down memory lane, celebrating every chapter of our bond.</p>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-track"></div>
+
+        <!-- Timeline Item 1: Childhood -->
+        <div class="timeline-item left reveal-on-scroll">
+          <div class="timeline-dot">
+            <span>👶</span>
+          </div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-badge">Chapter 1</div>
+            <h3 class="timeline-heading">Childhood 👶</h3>
+            <p class="timeline-text">
+              "Those little moments that became some of our biggest memories."
+            </p>
+            <div class="timeline-sparkles">🧸 🍭 ✨</div>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2: Growing Up -->
+        <div class="timeline-item right reveal-on-scroll">
+          <div class="timeline-dot">
+            <span>🎒</span>
+          </div>
+          <div class="timeline-card glass-card">
+            <div class="timeline-badge">Chapter 2</div>
+            <h3 class="timeline-heading">Growing Up 🎒</h3>
+            <p class="timeline-text">
+              "From silly fights to unforgettable laughs, every moment became a part of our story."
+            </p>
+            <div class="timeline-sparkles">📚 🍕 🚲</div>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3: Today -->
+        <div class="timeline-item left reveal-on-scroll">
+          <div class="timeline-dot">
+            <span>❤️</span>
+          </div>
+          <div class="timeline-card glass-card highlight-card">
+            <div class="timeline-badge">Chapter 3</div>
+            <h3 class="timeline-heading">Today ❤️</h3>
+            <p class="timeline-text">
+              "Years may pass, but the bond between a brother and sister remains special."
+            </p>
+            <div class="timeline-sparkles">🌸 🌟 💖</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: INTERACTIVE HEART ANIMATION
+         ============================================================ -->
+    <section id="interactive-heart-section" class="section-container">
+      <div class="glass-card heart-interactive-card reveal-on-scroll">
+        <span class="section-tag">Tap the Love</span>
+        <h2 class="heart-title">Some bonds are forever ❤️</h2>
+        <p class="heart-instructions">Tap on the heart to send warm love and blessings!</p>
+
+        <!-- Big Pulsing Heart Button -->
+        <div class="heart-action-area">
+          <div class="heart-shockwave" id="heart-shockwave"></div>
+          <button id="interactive-heart-btn" class="big-heart-btn" aria-label="Send Love">
+            <span class="main-heart-icon">💖</span>
+          </button>
+        </div>
+
+        <!-- Heart Tap Feedback Message -->
+        <div class="heart-message-box" id="heart-message-box">
+          <p class="heart-affirmation" id="heart-affirmation">Our bond will always be special.</p>
+          <div class="love-counter-tag">Love Taps: <span id="love-tap-count">0</span> 💕</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: MEMORY ENVELOPE (Open to read personal letter)
+         ============================================================ -->
+    <section id="envelope-section" class="section-container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">Secret Letter</span>
+        <h2 class="section-title">I have one more thing to tell you... 💌</h2>
+        <p class="section-desc">Click the envelope below to open this personal sealed message.</p>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="envelope-wrapper reveal-on-scroll">
+        <div class="envelope-box" id="envelope-box" role="button" tabindex="0" aria-label="Open sealed letter">
+          
+          <!-- Envelope Flap & Body -->
+          <div class="envelope-back"></div>
+          
+          <!-- Letter Paper (Slides up when opened) -->
+          <div class="envelope-letter" id="envelope-letter">
+            <div class="letter-inner">
+              <span class="letter-stamp">🌸</span>
+              <h4 class="letter-title">Dear Sis,</h4>
+              <p class="letter-body">
+                Through every high and low, you’ve been my biggest supporter, best critic, and my favorite person to tease. 
+                Thank you for all the kindness, patience, and endless love you bring to my world. 
+                May your life always be filled with boundless smiles, great adventures, and true happiness.
+              </p>
+              <div class="letter-sign">Always in your corner, <br /><strong>Your Brother 💖</strong></div>
+            </div>
+          </div>
+
+          <div class="envelope-front"></div>
+          <div class="envelope-top-flap" id="envelope-top-flap"></div>
+
+          <!-- Wax Seal Button -->
+          <div class="wax-seal" id="wax-seal">
+            <span>❤️</span>
+          </div>
+
+        </div>
+
+        <p class="envelope-hint" id="envelope-hint">✨ Click the seal to open the letter ✨</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 7: FINAL GIFT SURPRISE (Confetti + Final Note + Replay)
+         ============================================================ -->
+    <section id="surprise" class="section-container">
+      <div class="section-header reveal-on-scroll">
+        <span class="section-tag">Grand Finale</span>
+        <h2 class="section-title">One Last Surprise 🎁</h2>
+        <p class="section-desc" id="gift-prompt">Click the gift...</p>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="gift-section-wrapper reveal-on-scroll">
+        
+        <!-- Interactive 3D Gift Box -->
+        <div class="gift-box-container" id="gift-box-container">
+          <div class="gift-box" id="gift-box" role="button" tabindex="0" aria-label="Open Surprise Gift">
+            <div class="gift-lid" id="gift-lid">
+              <div class="gift-ribbon-bow">🎀</div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-vertical"></div>
+              <div class="gift-ribbon-horizontal"></div>
+              <div class="gift-sparkles-inside">✨🌸💖</div>
+            </div>
+          </div>
+          <div class="gift-shadow"></div>
+        </div>
+
+        <!-- Revealed Emotional Message Card (Hidden initially) -->
+        <div class="final-message-card glass-card" id="final-message-card">
+          <div class="celebration-badge">🎉 Happy Raksha Bandhan! 🎉</div>
+          <p class="final-heartfelt-text">
+            "Thank you for being such a special part of my life. No matter how much we grow, our memories will always stay close to my heart. Happy Raksha Bandhan, Sis! ❤️🌸"
+          </p>
+          
+          <div class="final-actions">
+            <button id="replay-all-btn" class="cta-btn primary-btn replay-btn">
+              <span>Replay Memories 🔄</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       CONFETTI & CELEBRATION CANVAS OVERLAY
+       ============================================================ -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="page-footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        Crafted with endless love for my dearest sister ❤️ • Raksha Bandhan Special
+      </p>
+      <p class="footer-sub">A bond that time and distance will never change 🌸✨</p>
+    </div>
+  </footer>
+
+  <!-- Main Interactive JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
